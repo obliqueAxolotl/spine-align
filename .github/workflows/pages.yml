@@ -3,7 +3,7 @@ name: Publish run results
 on:
   push:
     branches: [main]
-    paths: ["spine_labelnet/docs/results/**", "spine_labelnet/scripts/build_site.py", ".github/workflows/pages.yml"]
+    paths: ["spine_labelnet/notebooks/**", "spine_labelnet/scripts/build_site.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install nbconvert plotly
-      - run: mkdir -p _site && python spine_labelnet/scripts/build_site.py spine_labelnet/docs/results/v0_view_run.ipynb _site/index.html
+      - run: mkdir -p _site && python spine_labelnet/scripts/build_site.py spine_labelnet/notebooks/v0_view_run.ipynb _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
   deploy:
