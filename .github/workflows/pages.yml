@@ -1,0 +1,29 @@
+#Page data to create a notebook page for data visualization
+name: Publish run results
+on:
+  push:
+    branches: [main]
+    paths: ["spine_labelnet/docs/results/**", "spine_labelnet/scripts/build_site.py", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install nbconvert plotly
+      - run: mkdir -p _site && python spine_labelnet/scripts/build_site.py spine_labelnet/docs/results/v0_view_run.ipynb _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
